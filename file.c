@@ -26,10 +26,10 @@ void loadContactsFromFile(AddressBook *addressBook)
         printf("File failed to open\n");
         return;
     }
-     fprintf(fpts,"#%d\n",addressBook->contactCount);
+     fscanf(fpts,"#%d\n",&addressBook->contactCount);
     for(int i=0;i<addressBook -> contactCount;i++)
     {
-        fscanf(fpts,"%s,%s,%s\n",addressBook -> contacts[i].name,addressBook -> contacts[i].phone,addressBook -> contacts[i].email);
+        fscanf(fpts,"%[^,],%[^,],%[^\n]\n",addressBook -> contacts[i].name,addressBook -> contacts[i].phone,addressBook -> contacts[i].email);
     }
     fclose(fpts);
     
