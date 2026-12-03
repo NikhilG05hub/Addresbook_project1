@@ -2,3 +2,5 @@
 *.o
 addressbook
 *:Zone.Identifier
+*.gch
+contact.csv
